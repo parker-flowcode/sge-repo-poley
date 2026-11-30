@@ -1,0 +1,109 @@
+Pedro Poley Izquierdo: Mandaloriano Misiones
+
+  domain/
+CAPA Entidades (model):
+	entities/
+    Mision
+      - id : int {get;}
+      - titulo : str {get;}
+      - descripcion : str {get;}
+      - recompensa : int {get;}
+      + Mision(id:int, titulo:str, descripcion:str, recompensa:int)
+      -> Representa una misión de la Nueva República. Recibe sus cuatro datos
+         por constructor y los expone solo de lectura.
+
+  interfaces/repositories/
+    IMisionesRepository
+      + getMisiones() : Mision[]
+      + getMisionPorId(id:int) : Mision | null
+      -> Contrato de acceso a las misiones. Devuelve todas, o una por su id
+         (null si no existe).
+
+CAPA application :
+	usecases/
+  		interfaces/
+		IGetMisionesYDetalles
+			+execute(id:int?): MisionDTO
+		
+    		 
+
+  		clases/
+	    	GetMisionesUseCase implements IGetMisiones
+      			- repositorio : IMisionesRepository     //inyectado por constructor
+      			+ GetMisionesUseCase(repositorio:IMisionesRepository)
+      			+ execute() : Mision[]
+			//restricción horaria
+
+      			-> Se usa para rellenar el desplegable. No recibe nada y devuelve todas
+         las misiones con la restricción horaria .
+
+    		GetMisionPorIdUseCase implements IGetMision
+    		  	- repositorio : IMisionesRepository     //inyectado por constructor
+      			+ GetMisionPorIdUseCase(repositorio:IMisionesRepository)
+      + execute(id:int) : Mision | null
+      -> Se usa para "Ver detalles". Recibe el id elegido y devuelve esa misión
+         o null.
+		DTOs/
+			misionesDTO
+				misionSeleccionada:Mision{get;set;}
+				listadoMisiones:Mision[]{get;}
+				esDescanso:bool{get;}
+	
+				
+
+CAPA Presentation:
+  controllers/
+    MisionesController
+      
+      - getMisiones : IGetMisionesUseCase 
+      - getMisionPorId : IGetMisionPorIdUseCase
+      + MisionesController(IGetMisionesUseCase , IGetMisionPorIdUseCase)
+	
+      + Index() : IActionResult                          // GET
+		Return View(casoDeUsoDTO.execute())
+      + Index(misionSeleccionadaId:int?) : IActionResult   // POST
+		Return View(casoDeUsoDTO.execute(misionSeleccionadaId))
+      - construirModelo(misionSeleccionadaId:int?) : MisionesUI
+      -> Index carga la página; VerDetalles responde al botón. Ambas llaman a
+         construirModelo, que comprueba la hora; si no es válida devuelve el
+         aviso, y si lo es rellena la lista y, si hay id, el detalle.
+         Devuelven la vista "Index" con un MisionesUI.
+
+  models/
+    MisionesUI
+      - puedeVerMisiones : bool {get;}
+      - mensajeDescanso : str {get;}
+      - misiones : MisionOpcionUI[] {get;}
+      - misionSeleccionadaId : int? {get;set;}
+      - detalle : MisionDetalleUI | null {get;}
+      + MisionesUI(puedeVerMisiones, mensajeDescanso, misiones,
+                   misionSeleccionadaId, detalle)
+      -> Es lo único que recibe la vista. Solo misionSeleccionadaId tiene set,
+         porque es lo que cambia el usuario con el desplegable.
+
+   
+
+  mappers/
+    MisionesMapper (clase estática, sin estado)
+         -> Convierte entidades en clases de presentación (y da formato a la
+         recompensa). Devuelve null si recibe null.
+
+  views/
+    Views/Misiones/Index.cshtml   (modelo: MisionesUI)
+
+CAPA DATA:
+  datasources/
+    MisionesDataSource
+      - listaMisiones : Mision[]       // las 4 misiones con ids 1 a 4
+      + getMisiones() : Mision[]
+       Guarda los datos del enunciado. No recibe nada y devuelve la lista.
+
+  repositories/
+    MisionesRepository implements IMisionesRepository
+      - dataSource : MisionesDataSource     //inyectado por constructor
+      + MisionesRepository(dataSource:MisionesDataSource)
+      + getMisiones() : Mision[]
+      + getMisionPorId(id:int) : Mision | null
+      -> Implementa el contrato usando el datasource.
+
+CORE (Program.cs, equivalente al container.ts):

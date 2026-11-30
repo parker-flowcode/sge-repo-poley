@@ -1,0 +1,47 @@
+﻿@model MisionesViewModel
+
+@{
+    ViewData["Title"] = "Misiones del Mandaloriano";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Misiones de La Nueva República</h1>
+    <p>Selecciona una misión para consultar sus detalles.</p>
+</div>
+
+@if (!Model.EsHorarioPermitido)
+{
+    <div class="alert alert-warning" role="alert">
+        @Model.MensajeRestriccion
+    </div>
+}
+else
+{
+    <form asp-action="Index" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="MisionSeleccionadaId" class="form-label">Misión</label>
+            <select asp-for="MisionSeleccionadaId" class="form-select">
+                <option value="">-- Selecciona una misión --</option>
+                @foreach (var mision in Model.ListaMisiones)
+                {
+                    <option value="@mision.Id">@mision.Titulo</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Ver detalles</button>
+    </form>
+
+    @if (Model.MisionSeleccionada is not null)
+    {
+        <section class="card">
+            <div class="card-body">
+                <h2 class="card-title">@Model.MisionSeleccionada.Titulo</h2>
+                <p class="card-text">@Model.MisionSeleccionada.Descripcion</p>
+                <p class="card-text">
+                    <strong>Recompensa:</strong> @Model.MisionSeleccionada.Recompensa créditos
+                </p>
+            </div>
+        </section>
+    }
+}
