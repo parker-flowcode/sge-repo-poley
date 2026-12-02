@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\Domain.csproj",
+      "projectUniqueName": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\Domain.csproj",
       "projectName": "Domain",
-      "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\Domain.csproj",
+      "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\Domain.csproj",
       "packagesPath": "C:\\Users\\pedro.poley\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\obj\\",
+      "outputPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -75,7 +75,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

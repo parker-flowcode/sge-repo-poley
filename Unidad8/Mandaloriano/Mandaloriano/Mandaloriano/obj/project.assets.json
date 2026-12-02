@@ -92,11 +92,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\Presentation.csproj",
+      "projectUniqueName": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\Presentation.csproj",
       "projectName": "Presentation",
-      "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\Presentation.csproj",
+      "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\Presentation.csproj",
       "packagesPath": "C:\\Users\\pedro.poley\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\obj\\",
+      "outputPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Mandaloriano\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -119,11 +119,11 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Application\\Application.csproj": {
-              "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Application\\Application.csproj"
+            "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Application\\Application.csproj": {
+              "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Application\\Application.csproj"
             },
-            "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Core\\Core.csproj": {
-              "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Core\\Core.csproj"
+            "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Core\\Core.csproj": {
+              "projectPath": "C:\\Users\\pedro.poley\\Desktop\\sge-repo-poley\\sge-repo-poley\\Unidad8\\Mandaloriano\\Mandaloriano\\Core\\Core.csproj"
             }
           }
         }
@@ -163,7 +163,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
