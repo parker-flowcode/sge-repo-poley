@@ -8,12 +8,12 @@ namespace Mandaloriano.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly IObtenerMisionesUseCase _obtenerMisionesUseCase;
+        private readonly IGetMisionesYDetalles _obtenerMisionesUseCase;
         private readonly IObtenerMisionPorIdUseCase _obtenerMisionPorIdUseCase;
         private readonly IEstaEnHorarioPermitidoUseCase _estaEnHorarioPermitidoUseCase;
 
         public HomeController(
-            IObtenerMisionesUseCase obtenerMisionesUseCase,
+            IGetMisionesYDetalles obtenerMisionesUseCase,
             IObtenerMisionPorIdUseCase obtenerMisionPorIdUseCase,
             IEstaEnHorarioPermitidoUseCase estaEnHorarioPermitidoUseCase)
         {

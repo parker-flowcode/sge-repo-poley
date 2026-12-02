@@ -15,20 +15,16 @@ CAPA Entidades (model):
   interfaces/repositories/
     IMisionesRepository
       + getMisiones() : Mision[]
-      + getMisionPorId(id:int) : Mision | null
-      -> Contrato de acceso a las misiones. Devuelve todas, o una por su id
-         (null si no existe).
+      + getMisionPorId(idMision:int) : Mision | null
 
 CAPA application :
 	usecases/
   		interfaces/
 		IGetMisionesYDetalles
-			+execute(id:int?): MisionDTO
-		
-    		 
+			+execute(idMision?:int): MisionYDetallesDTO	 
 
   		clases/
-	    	GetMisionesUseCase implements IGetMisiones
+	    	GetMisionesUseCase implements IGetMisionesYDetalles
       			- repositorio : IMisionesRepository     //inyectado por constructor
       			+ GetMisionesUseCase(repositorio:IMisionesRepository)
       			+ execute() : Mision[]

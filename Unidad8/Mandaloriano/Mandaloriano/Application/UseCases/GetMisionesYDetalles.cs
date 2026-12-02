@@ -4,9 +4,9 @@ using Domain.Interfaces.Repositories;
 
 namespace Application.UseCases;
 
-public sealed class ObtenerMisionesUseCase(
+public sealed class GetMisionesYDetalles(
     IMisionRepository repository,
-    IEstaEnHorarioPermitidoUseCase horarioUseCase) : IObtenerMisionesUseCase
+    IEstaEnHorarioPermitidoUseCase horarioUseCase) : IGetMisionesYDetalles
 {
     public IReadOnlyList<MisionDto> Ejecutar()
     {
@@ -15,9 +15,9 @@ public sealed class ObtenerMisionesUseCase(
             return [];
         }
 
-        return repository.ObtenerMisiones()
+        return repository.GetListadoMisiones()
             .Select(mision => new MisionDto(
-                mision.Id,
+                mision.IdMision,
                 mision.Titulo,
                 mision.Descripcion,
                 mision.Recompensa))

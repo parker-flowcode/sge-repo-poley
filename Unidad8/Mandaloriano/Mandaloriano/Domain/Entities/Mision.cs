@@ -2,8 +2,16 @@
 
 public sealed class Mision
 {
-    public int Id { get; init; }
-    public string Titulo { get; init; } = string.Empty;
-    public string Descripcion { get; init; } = string.Empty;
-    public int Recompensa { get; init; }
+    public int IdMision { get; }
+    public string Titulo { get; }
+    public string Descripcion { get; }
+    public int Recompensa { get; }
+
+    public Mision(int idMision, string titulo, string descripcion, int recompensa)
+    {
+        IdMision = idMision;
+        Titulo = titulo;
+        Descripcion = descripcion;
+        Recompensa = recompensa;
+    }
 }

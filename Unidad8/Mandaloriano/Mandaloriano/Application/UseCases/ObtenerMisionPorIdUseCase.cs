@@ -15,12 +15,12 @@ public sealed class ObtenerMisionPorIdUseCase(
             return null;
         }
 
-        var mision = repository.ObtenerMisionPorId(id);
+        var mision = repository.GetMisionById(id);
 
         return mision is null
             ? null
             : new MisionDto(
-                mision.Id,
+                 mision.IdMision,
                 mision.Titulo,
                 mision.Descripcion,
                 mision.Recompensa);

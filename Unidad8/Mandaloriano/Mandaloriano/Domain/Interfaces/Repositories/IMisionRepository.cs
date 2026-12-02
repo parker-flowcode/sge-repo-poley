@@ -4,6 +4,6 @@ namespace Domain.Interfaces.Repositories;
 
 public interface IMisionRepository
 {
-    IReadOnlyList<Mision> ObtenerMisiones();
-    Mision? ObtenerMisionPorId(int id);
+    List<Mision> GetListadoMisiones();
+    Mision? GetMisionById(int idMision);
 }
