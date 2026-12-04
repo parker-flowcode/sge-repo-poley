@@ -3,6 +3,5 @@
   <Project Path="Container/Container.csproj" />
   <Project Path="Data/Data.csproj" />
   <Project Path="Domain/Domain.csproj" />
-  <Project Path="RetoSinIA/RetoSinIA.csproj" />
-  <Project Path="UI/UI.csproj" />
+  <Project Path="RetoSinIA/UI.csproj" />
 </Solution>

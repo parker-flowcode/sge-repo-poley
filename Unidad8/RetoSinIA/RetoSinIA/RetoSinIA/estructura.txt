@@ -1,0 +1,32 @@
+src/
+	domain/
+		entities/
+			Incidencia
+				+id int (get)
+				+String descripcion (get, set)
+				+idUsuario int (get, set)
+				+Incidencia(int id, String descripcion)
+
+			Usuario
+				+id int (get)
+				+String nombre (get, set)
+				+String apellidos (get, set)
+				+Usuario(int id, String nombre, String apellidos)
+
+			Profesor
+				+IdDept int (get)
+				+Profesor (int IdDept)
+
+			Alumno
+				+IdCurso int (get)
+				+Alumno (int IdCurso)
+
+			Departamento
+				+id int (get)
+				+String nombre (get)
+				+Departamento(int idDepartamento, String nombre)
+
+			Grupo
+				+idGrupo int (get)
+				+String grupo (get)
+				+Grupo (int idGrupo, String nombre)
