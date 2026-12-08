@@ -47,13 +47,10 @@ NervionSport/
         DTOs
             ReservaIndexDTO
                 export class ReservaIndexDTO
-                +Deportes: List<Deporte> (get)
-                +Pistas: List<Pista> (get)
-                +IdDeporteSeleccionado: int (get)
-                +EstaCerrado: bool (get)
-                +ReservaIndexDTO(estaCerrado: bool)
-                +ReservaIndexDTO(deportes: List<Deporte>)
-                +ReservaIndexDTO(deportes: List<Deporte>, pistas: List<Pista>, idDeporteSeleccionado: int)
+                +Deportes: List<Deporte> (get/set)
+                +Pistas: List<Pista> (get/set)
+                +IdDeporteSeleccionado: int (get/set)
+                +EstaCerrado: bool (get/set)
             SolicitudReservaDTO
                 export class SolicitudReservaDTO
                 +IdPista: int (get/set)
@@ -61,14 +58,12 @@ NervionSport/
                 +Horas: int (get/set)
             ConfirmacionReservaDTO
                 export class ConfirmacionReservaDTO
-                +NombreSocio: String (get)
-                +NombreDeporte: String (get)
-                +NombrePista: String (get)
-                +DescripcionPista: String (get)
-                +Horas: int (get)
-                +PrecioTotal: double (get)
-                +ConfirmacionReservaDTO(nombreSocio: String, nombreDeporte: String, nombrePista: String, descripcionPista: String, horas: int, precioTotal: double)
-        Interfaces
+                +NombreSocio: String (get/set)
+                +NombreDeporte: String (get/set)
+                +NombrePista: String (get/set)
+                +DescripcionPista: String (get/set)
+                +Horas: int (get/set)
+                +PrecioTotal: double (get/set)
             IReservaIndexUseCase
                 export interface IReservaIndexUseCase
                 +GetDatosIndex(idDeporte: int = 0): ReservaIndexDTO

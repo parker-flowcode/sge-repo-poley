@@ -22,21 +22,26 @@ namespace Application.UseCases
             int horaActual = DateTime.Now.Hour;
             if (horaActual >= 22 || horaActual < 7)
             {
-                return new ReservaIndexDTO(estaCerrado: true);
+                return new ReservaIndexDTO { EstaCerrado = true };
             }
 
-            // Si está abierto, obtenemos los deportes
             var deportes = _deporteRepository.GetListadoDeportes();
 
-            // Si no se ha seleccionado deporte todavía (GET inicial)
             if (idDeporte == 0)
             {
-                return new ReservaIndexDTO(deportes);
+                return new ReservaIndexDTO
+                {
+                    Deportes = deportes
+                };
             }
 
-            // Si ya se seleccionó un deporte (POST), cargamos sus pistas
             var pistas = _pistaRepository.GetPistasByDeporte(idDeporte);
-            return new ReservaIndexDTO(deportes, pistas, idDeporte);
+            return new ReservaIndexDTO
+            {
+                Deportes = deportes,
+                Pistas = pistas,
+                IdDeporteSeleccionado = idDeporte
+            };
         }
     }
 }

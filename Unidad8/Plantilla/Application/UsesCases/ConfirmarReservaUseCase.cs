@@ -24,14 +24,15 @@ namespace Application.UseCases
             // REGLA DE NEGOCIO: Cálculo del precio total
             double precioTotal = pista.PrecioHora * solicitud.Horas;
 
-            return new ConfirmacionReservaDTO(
-                solicitud.NombreSocio,
-                deporte!.Nombre,
-                pista.Nombre,
-                pista.Descripcion,
-                solicitud.Horas,
-                precioTotal
-            );
+            return new ConfirmacionReservaDTO
+            {
+                NombreSocio = solicitud.NombreSocio,
+                NombreDeporte = deporte!.Nombre,
+                NombrePista = pista.Nombre,
+                DescripcionPista = pista.Descripcion,
+                Horas = solicitud.Horas,
+                PrecioTotal = precioTotal
+            };
         }
     }
 }
