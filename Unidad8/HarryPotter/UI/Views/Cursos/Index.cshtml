@@ -1,0 +1,34 @@
+@model Application.DTOs.CursoListadoDTO
+
+@{
+    ViewData["Title"] = "Listado de cursos";
+}
+
+<h2>@Model.TituloAcademia</h2>
+<p class="text-muted">Selecciona un curso disponible para consultar sus detalles, precio y nivel mágico requerido.</p>
+
+<!-- Formulario para consultar el curso seleccionado (POST a Cursos/Detalle) -->
+<form asp-controller="Cursos" asp-action="Detalle" method="post" class="mt-4">
+    <div class="mb-3">
+        <label for="idCurso" class="form-label">Cursos disponibles:</label>
+        <select id="idCurso" name="idCurso" class="form-select">
+            @foreach (var curso in Model.Cursos)
+            {
+                <option value="@curso.IdCurso"
+                        selected="@(curso.IdCurso == Model.IdCursoSeleccionado)">
+                    @curso.Nombre
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Consultar curso</button>
+        <a asp-controller="Cursos"
+           asp-action="Detalle"
+           asp-route-idCurso="@Model.IdCursoSeleccionado"
+           class="btn btn-outline-secondary">
+            Ir a detalles del curso
+        </a>
+    </div>
+</form>

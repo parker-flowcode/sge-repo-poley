@@ -1,0 +1,51 @@
+@model Application.DTOs.CursoDetalleDTO
+
+@{
+    ViewData["Title"] = "Detalles del curso";
+}
+
+<h2>Detalles del curso</h2>
+
+@if (Model.AcademiaCerrada)
+{
+    <!-- Mensaje automático si se consulta fuera del horario de 08:00 a 22:00 -->
+    <div class="alert alert-warning mt-3">
+        @Model.MensajeHorario
+    </div>
+}
+else if (!Model.CursoEncontrado)
+{
+    <div class="alert alert-danger mt-3">
+        No se ha encontrado el curso seleccionado.
+    </div>
+}
+else
+{
+    <!-- Datos del curso transformados mediante CursoMapper en CursoDetalleDTO -->
+    <div class="card p-3 mt-3">
+        <h4 class="card-title">@Model.Nombre</h4>
+        <p class="mt-2"><strong>Descripción:</strong> @Model.Descripcion</p>
+        <p><strong>Duración:</strong> @Model.Duracion</p>
+        <p><strong>Nivel de dificultad:</strong> Nivel mínimo @Model.NivelMinimo</p>
+        <p class="mb-0"><strong>Precio:</strong> @Model.Precio</p>
+    </div>
+
+    <!-- Comprobación automática de dinero (galeones de Harry: 750) -->
+    <div class="alert @(Model.TieneSuficienteDinero ? "alert-success" : "alert-danger") mt-3">
+        <strong>Dinero:</strong> @Model.MensajeDinero
+    </div>
+
+    <!-- Comprobación automática de nivel mágico (nivel de Harry: 5) -->
+    <div class="alert @(Model.CumpleNivel ? "alert-success" : "alert-danger") mt-3">
+        <strong>Nivel mágico:</strong> @Model.MensajeNivel
+    </div>
+
+    <!-- Resultado global combinando ambas condiciones -->
+    <div class="alert @(Model.PuedeRealizarCurso ? "alert-primary" : "alert-warning") mt-3">
+        @Model.MensajeFinal
+    </div>
+}
+
+<a asp-controller="Cursos" asp-action="Index" class="btn btn-secondary mt-3">
+    Volver al listado de cursos
+</a>

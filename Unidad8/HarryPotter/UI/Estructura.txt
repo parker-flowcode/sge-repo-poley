@@ -1,0 +1,143 @@
+```sh
+HarryPotter/
+    Domain
+        Entities
+            Curso
+                export class Curso
+                +IdCurso int (get)
+                +Nombre String (get)
+                +Descripcion String (get)
+                +Duracion int (get)
+                +NivelMinimo int (get)
+                +Precio int (get)
+                +Curso(idCurso: int, nombre: String, descripcion: String, duracion: int, nivelMinimo: int, precio: int)
+                -> Representa un curso de la Academia de Magia Hogwarts. Recibe sus datos por constructor y los expone solo de lectura.
+        Interfaces
+            ICursoRepository
+                export interface ICursoRepository
+                +GetListadoCursos(): List<Curso>
+                    -> No recibe nada; devuelve la colección completa de cursos disponibles.
+                +GetCursoById(idCurso: int): Curso?
+                    -> Recibe el identificador del curso y devuelve el Curso correspondiente o null si no existe.
+    Data
+        DataSources
+            CursoDataSource
+                export class CursoDataSource
+                -_cursos: List<Curso>
+                +GetListadoCursos(): List<Curso>
+                    -> No recibe nada; devuelve los 5 cursos almacenados en memoria (Pociones, Defensa contra las Artes Oscuras, Encantamientos, Transformaciones y Herbología).
+        Repositories
+            CursoRepository
+                export class CursoRepository implements ICursoRepository
+                // Se le inyecta la clase CursoDataSource
+                +GetListadoCursos(): List<Curso>
+                    -> No recibe nada; obtiene y devuelve el listado completo desde CursoDataSource.
+                +GetCursoById(idCurso: int): Curso?
+                    -> Recibe idCurso y devuelve el curso coincidente desde CursoDataSource o null.
+    Application
+        DTOs
+            CursoOpcionDTO
+                export class CursoOpcionDTO
+                +IdCurso: int (get/set)
+                +Nombre: String (get/set)
+                -> Representa cada opción del desplegable en la primera vista sin exponer la entidad Curso.
+            CursoListadoDTO
+                export class CursoListadoDTO
+                +TituloAcademia: String (get/set)
+                +Cursos: List<CursoOpcionDTO> (get/set)
+                +IdCursoSeleccionado: int (get/set)
+                -> DTO específico para la primera vista (Listado de cursos).
+            CursoDetalleDTO
+                export class CursoDetalleDTO
+                +AcademiaCerrada: bool (get/set)
+                +CursoEncontrado: bool (get/set)
+                +MensajeHorario: String (get/set)
+                +Nombre: String (get/set)
+                +Descripcion: String (get/set)
+                +Duracion: String (get/set)
+                +NivelMinimo: int (get/set)
+                +Precio: String (get/set)
+                +TieneSuficienteDinero: bool (get/set)
+                +MensajeDinero: String (get/set)
+                +CumpleNivel: bool (get/set)
+                +MensajeNivel: String (get/set)
+                +PuedeRealizarCurso: bool (get/set)
+                +MensajeFinal: String (get/set)
+                -> DTO específico para la segunda vista con los datos formateados y mensajes listos para mostrar.
+        Mappers
+            CursoMapper
+                export static class CursoMapper
+                +ToCursoListadoDTO(cursos: List<Curso>): CursoListadoDTO
+                    -> Recibe List<Curso> de Domain y devuelve CursoListadoDTO con CursoOpcionDTO para el desplegable.
+                +ToCursoDetalleDTO(curso: Curso, tieneDinero: bool, cumpleNivel: bool, mensajeDinero: String, mensajeNivel: String): CursoDetalleDTO
+                    -> Recibe la entidad Curso y las validaciones; devuelve CursoDetalleDTO formateando duración, precio y mensajes finales.
+                +ToAcademiaCerradaDTO(mensajeHorario: String): CursoDetalleDTO
+                    -> Devuelve CursoDetalleDTO con AcademiaCerrada=true y el mensaje de horario cerrado.
+                +ToCursoNoEncontradoDTO(): CursoDetalleDTO
+                    -> Devuelve CursoDetalleDTO con CursoEncontrado=false.
+        Interfaces
+            IHorarioUseCase
+                export interface IHorarioUseCase
+                +EstaEnHorarioPermitido(): bool
+            IEconomiaUseCase
+                export interface IEconomiaUseCase
+                +TieneSuficienteDinero(precioCurso: int): bool
+            INivelUseCase
+                export interface INivelUseCase
+                +CumpleNivelMinimo(nivelMinimoCurso: int): bool
+            ICursoUseCase
+                export interface ICursoUseCase
+                +GetListadoCursos(): CursoListadoDTO
+                +ConsultarCurso(idCurso: int?): CursoDetalleDTO
+        UseCases
+            HorarioUseCase
+                export class HorarioUseCase implements IHorarioUseCase
+                +EstaEnHorarioPermitido(): bool
+                    -> No recibe nada; comprueba si la hora actual está entre las 08:00 y las 22:00 y devuelve true o false.
+            EconomiaUseCase
+                export class EconomiaUseCase implements IEconomiaUseCase
+                -GaleonesHarry: int = 750
+                +TieneSuficienteDinero(precioCurso: int): bool
+                    -> Recibe el precio del curso y devuelve true si precioCurso <= 750 galeones.
+            NivelUseCase
+                export class NivelUseCase implements INivelUseCase
+                -NivelMagicoHarry: int = 5
+                +CumpleNivelMinimo(nivelMinimoCurso: int): bool
+                    -> Recibe el nivel mínimo del curso y devuelve true si NivelMagicoHarry >= nivelMinimoCurso.
+            CursoUseCase
+                export class CursoUseCase implements ICursoUseCase
+                // Se le inyecta ICursoRepository, IHorarioUseCase, IEconomiaUseCase y INivelUseCase
+                +GetListadoCursos(): CursoListadoDTO
+                    -> Obtiene los cursos del repositorio y devuelve CursoListadoDTO usando CursoMapper.
+                +ConsultarCurso(idCurso: int?): CursoDetalleDTO
+                    -> Recibe idCurso; comprueba horario (08:00-22:00). Si está cerrado devuelve ToAcademiaCerradaDTO.
+                    -> Si está abierto busca el curso por id, valida dinero y nivel automáticamente y devuelve CursoDetalleDTO mediante CursoMapper.
+    Container
+        DI.cs
+            export static class DI
+            +AddContainer(services: IServiceCollection, configuration: IConfiguration): IServiceCollection
+                -> Registra CursoDataSource, ICursoRepository->CursoRepository y todos los UseCases (IHorarioUseCase, IEconomiaUseCase, INivelUseCase, ICursoUseCase).
+    UI
+        Controllers
+            CursosController
+                export class CursosController : Controller
+                // Se le inyecta ICursoUseCase
+                [HttpGet]
+                +Index(): IActionResult
+                    -> return View(_cursoUseCase.GetListadoCursos())
+                [HttpPost]
+                +Detalle(idCurso: int): IActionResult
+                    -> return View(_cursoUseCase.ConsultarCurso(idCurso))
+                [HttpGet]
+                +Detalle(idCurso: int?): IActionResult
+                    -> return View(_cursoUseCase.ConsultarCurso(idCurso))
+        Views
+            Cursos
+                Index.cshtml (modelo: CursoListadoDTO)
+                    -> Muestra el título Academia de Magia Hogwarts, el desplegable con los cursos, el botón Consultar curso (POST Detalle) y el enlace a la segunda vista.
+                Detalle.cshtml (modelo: CursoDetalleDTO)
+                    -> Si AcademiaCerrada es true muestra el mensaje de horario (08:00 a 22:00).
+                    -> Si está abierto muestra nombre, descripción, duración, nivel mínimo, precio, comprobación de dinero, comprobación de nivel, resultado global y botón para volver a Index.
+        Program.cs
+            -> Llama a builder.Services.AddContainer(builder.Configuration); antes de builder.Build() y configura la ruta por defecto {controller=Cursos}/{action=Index}/{id?}.
+```
