@@ -1,0 +1,126 @@
+```sh
+NervionSport/
+    Domain
+        Entities
+            Deporte
+                export class Deporte
+                +IdDeporte int (get)
+                +Nombre String (get)
+            Pista
+                export class Pista
+                +IdPista int (get)
+                +Nombre String (get)
+                +Descripcion String (get)
+                +PrecioHora double (get)
+                +IdDeporte int (get)
+        Interfaces
+            IDeporteRepository
+                export interface IDeporteRepository
+                +GetListadoDeportes(): List<Deporte>
+                +GetDeporteById(idDeporte: int): Deporte?
+            IPistaRepository
+                export interface IPistaRepository
+                +GetPistasByDeporte(idDeporte: int): List<Pista>
+                +GetPistaById(idPista: int): Pista?
+    Data
+        DataSources
+            DeporteDataSource
+                export class DeporteDataSource
+                -_deportes: List<Deporte>
+                +GetListadoDeportes(): List<Deporte>
+            PistaDataSource
+                export class PistaDataSource
+                -_pistas: List<Pista>
+                +GetListadoPistas(): List<Pista>
+        Repositories
+            DeporteRepository
+                export class DeporteRepository implements IDeporteRepository
+                // Se le inyecta la clase DeporteDataSource
+                +GetListadoDeportes(): List<Deporte>
+                +GetDeporteById(idDeporte: int): Deporte?
+            PistaRepository
+                export class PistaRepository implements IPistaRepository
+                // Se le inyecta la clase PistaDataSource
+                +GetPistasByDeporte(idDeporte: int): List<Pista>
+                +GetPistaById(idPista: int): Pista?
+    Application
+        DTOs
+            ReservaIndexDTO
+                export class ReservaIndexDTO
+                +Deportes: List<Deporte> (get)
+                +Pistas: List<Pista> (get)
+                +IdDeporteSeleccionado: int (get)
+                +EstaCerrado: bool (get)
+                +ReservaIndexDTO(estaCerrado: bool)
+                +ReservaIndexDTO(deportes: List<Deporte>)
+                +ReservaIndexDTO(deportes: List<Deporte>, pistas: List<Pista>, idDeporteSeleccionado: int)
+            SolicitudReservaDTO
+                export class SolicitudReservaDTO
+                +IdPista: int (get/set)
+                +NombreSocio: String (get/set)
+                +Horas: int (get/set)
+            ConfirmacionReservaDTO
+                export class ConfirmacionReservaDTO
+                +NombreSocio: String (get)
+                +NombreDeporte: String (get)
+                +NombrePista: String (get)
+                +DescripcionPista: String (get)
+                +Horas: int (get)
+                +PrecioTotal: double (get)
+                +ConfirmacionReservaDTO(nombreSocio: String, nombreDeporte: String, nombrePista: String, descripcionPista: String, horas: int, precioTotal: double)
+        Interfaces
+            IReservaIndexUseCase
+                export interface IReservaIndexUseCase
+                +GetDatosIndex(idDeporte: int = 0): ReservaIndexDTO
+            IConfirmarReservaUseCase
+                export interface IConfirmarReservaUseCase
+                +ConfirmarReserva(solicitud: SolicitudReservaDTO): ConfirmacionReservaDTO
+        UseCases
+            ReservaIndexUseCase
+                export class ReservaIndexUseCase implements IReservaIndexUseCase
+                // Se le inyecta IDeporteRepository, IPistaRepository
+                +GetDatosIndex(idDeporte: int = 0): ReservaIndexDTO
+                    -> Comprueba la hora que no esté entre las 22:00 y las 07:00
+                    -> Si está cerrado: devuelve ReservaIndexDTO(estaCerrado: true)
+                    -> Si está abierto y idDeporte == 0: carga deportes y devuelve ReservaIndexDTO(deportes)
+                    -> Si idDeporte > 0: carga deportes y pistas filtradas y devuelve ReservaIndexDTO(deportes, pistas, idDeporte)
+            ConfirmarReservaUseCase
+                export class ConfirmarReservaUseCase implements IConfirmarReservaUseCase
+                // Se le inyecta IPistaRepository, IDeporteRepository
+                +ConfirmarReserva(solicitud: SolicitudReservaDTO): ConfirmacionReservaDTO
+                    -> Busca la pista seleccionada por IdPista y el deporte por IdDeporte
+                    -> Calcula el precioTotal (PrecioHora * Horas)
+                    -> Devuelve ConfirmacionReservaDTO relleno con los datos
+    Container
+        DI.cs
+            export static class DI
+            +AddContainer(services: IServiceCollection, configuration: IConfiguration): IServiceCollection
+                -> Registra DataSources, Repositories y UseCases
+    UI
+        Controllers
+            HomeController
+                export class HomeController : Controller
+                // Se le inyecta IReservaIndexUseCase y IConfirmarReservaUseCase
+                [HttpGet]
+                +Index(): IActionResult
+                    -> return View(_indexUseCase.GetDatosIndex())
+                [HttpPost]
+                +Index(idDeporte: int): IActionResult
+                    -> return View(_indexUseCase.GetDatosIndex(idDeporte))
+                [HttpPost]
+                +Confirmacion(solicitud: SolicitudReservaDTO): IActionResult
+                    -> resumen = _confirmarUseCase.ConfirmarReserva(solicitud)
+                    -> return View(resumen)
+        Views
+            Home
+                Index.cshtml (modelo: ReservaIndexDTO)
+                    -> Si EstaCerrado es true: muestra el mensaje de que las instalaciones están cerradas
+                    -> Si está abierto: muestra el selector con los deportes y el botón Ver pistas (POST Index)
+                    -> Si hay pistas cargadas: muestra el selector de pistas, el campo de nombre del socio, las horas y el botón Confirmar reserva (POST Confirmacion)
+                Confirmacion.cshtml (modelo: ConfirmacionReservaDTO)
+                    -> Muestra nombre del socio, deporte, nombre y descripción de la pista, horas y precio total
+                    -> Muestra el mensaje de confirmación de reserva
+                    -> Muestra el enlace para volver a Index
+        Program.cs
+            -> Llama a builder.Services.AddContainer(builder.Configuration); antes de builder.Build()
+```

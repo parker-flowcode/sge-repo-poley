@@ -1,0 +1,71 @@
+﻿@model Application.DTOs.ReservaIndexDTO
+
+@{
+    ViewData["Title"] = "Nervión Sport - Reservas";
+}
+
+<h2>Club Deportivo Nervión Sport</h2>
+
+@if (Model.EstaCerrado)
+{
+    <!-- REGLA DE NEGOCIO: Mensaje si está fuera de horario -->
+    <div class="alert alert-warning mt-3">
+        Las instalaciones están cerradas. Por favor, vuelve a intentarlo a partir de las 07:00 de la mañana.
+    </div>
+}
+else
+{
+    <!-- FORMULARIO 1: Elegir deporte y recargar la misma vista (POST a Index) -->
+    <form asp-controller="Home" asp-action="Index" method="post" class="mb-4">
+        <div class="mb-3">
+            <label for="idDeporte" class="form-label">Selecciona un deporte:</label>
+            <select id="idDeporte" name="idDeporte" class="form-select">
+                @foreach (var deporte in Model.Deportes)
+                {
+                    <!-- Mantiene seleccionado el deporte tras hacer POST -->
+                    <option value="@deporte.IdDeporte"
+                            selected="@(deporte.IdDeporte == Model.IdDeporteSeleccionado)">
+                        @deporte.Nombre
+                    </option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Ver pistas</button>
+    </form>
+
+    <!-- FORMULARIO 2: Solo aparece cuando ya se ha seleccionado un deporte y hay pistas -->
+    @if (Model.Pistas.Any())
+    {
+        <hr />
+        <h4>Completa tu reserva</h4>
+
+        <!-- Envía los datos por Model Binding a SolicitudReservaDTO -->
+        <!-- OJO: Los atributos "name" deben coincidir EXACTAMENTE con las propiedades de SolicitudReservaDTO -->
+        <form asp-controller="Home" asp-action="Confirmacion" method="post">
+            <div class="mb-3">
+                <label for="IdPista" class="form-label">Pista disponible:</label>
+                <select id="IdPista" name="IdPista" class="form-select">
+                    @foreach (var pista in Model.Pistas)
+                    {
+                        <option value="@pista.IdPista">
+                            @pista.Nombre (@pista.PrecioHora €/hora)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="NombreSocio" class="form-label">Nombre y apellidos del socio:</label>
+                <input type="text" id="NombreSocio" name="NombreSocio" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="Horas" class="form-label">Número de horas:</label>
+                <input type="number" id="Horas" name="Horas" class="form-control" min="1" max="5" value="1" required />
+            </div>
+
+            <button type="submit" class="btn btn-success">Confirmar reserva</button>
+        </form>
+    }
+}

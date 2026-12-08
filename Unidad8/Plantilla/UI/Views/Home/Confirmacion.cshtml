@@ -1,0 +1,22 @@
+﻿@model Application.DTOs.ConfirmacionReservaDTO
+
+@{
+    ViewData["Title"] = "Confirmación de Reserva";
+}
+
+<h2>Resumen de tu reserva</h2>
+
+<div class="card p-3 mt-3">
+    <p><strong>Socio:</strong> @Model.NombreSocio</p>
+    <p><strong>Deporte:</strong> @Model.NombreDeporte</p>
+    <p><strong>Pista:</strong> @Model.NombrePista</p>
+    <p><strong>Descripción:</strong> @Model.DescripcionPista</p>
+    <p><strong>Horas reservadas:</strong> @Model.Horas</p>
+    <p><strong>Precio total:</strong> @Model.PrecioTotal €</p>
+</div>
+
+<div class="alert alert-success mt-3">
+    La reserva se ha tramitado correctamente. ¡Te esperamos en la pista!
+</div>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver al inicio</a>
