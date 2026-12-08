@@ -64,6 +64,7 @@ NervionSport/
                 +DescripcionPista: String (get/set)
                 +Horas: int (get/set)
                 +PrecioTotal: double (get/set)
+        Interfaces
             IReservaIndexUseCase
                 export interface IReservaIndexUseCase
                 +GetDatosIndex(idDeporte: int = 0): ReservaIndexDTO
