@@ -1,4 +1,3 @@
-```sh
 NervionSport/
     Domain
         Entities
@@ -119,4 +118,3 @@ NervionSport/
                     -> Muestra el enlace para volver a Index
         Program.cs
             -> Llama a builder.Services.AddContainer(builder.Configuration); antes de builder.Build()
-```
