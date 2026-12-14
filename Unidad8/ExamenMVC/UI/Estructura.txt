@@ -1,0 +1,98 @@
+Armera/
+    Domain/
+        Entities/
+            Mision
+                export class Mision
+                +IdMision int (get)
+                +nombreMision String (get/set)
+                +dificultad int (get/set)
+            Candidato
+                export class Candidato
+                +IdCandidato int (get)
+                +nombreCandidato String (get/set)
+                +apellidosCandidato String (get/set)
+                +dirección String (get/set)
+                +planeta String (get/set)
+                +frecuencia String (get/set)
+                +fechaNac Date (get/set)
+                +precio int (get/set)
+        Interfaces/
+            IRepositoryMisiones
+                export interface IRepositoryMisiones
+                +getMisiones(): List<Misiones>
+                +getMisionById(IdMision int): Mision?
+            IRepositoryCandidatos
+                export interface IRepositoryCandidatos
+                +getCandidatos(): List<Candidatos>
+                +getCandidatoById(IdCandidato int): Candidato?
+                +getCandidatosByMision(IdMision int). List<Candidatos>
+    Data/
+        Repositories/
+            RepositoryMisiones
+                export class RepositoryMisiones implements IRepositoryMisiones
+                +getMisiones(): List<Misiones>
+                +getMisionById(IdMision int): Mision?
+            RepositoryCandidatos
+                export class RepositoryCandidatos implements IRepositoryCandidatos
+                +getCandidatos(): List<Candidatos>
+                +getCandidatoById(IdCandidato int): Candidato?
+                +getCandidatosByMision(IdMision int). List<Candidatos>
+    Application/
+        DTOs/
+            MisionConCandidatoDTO
+                //Ponemos todos en get/set, sino tendremos que hacer constructores
+                +idMisionSeleccionada(get/set)
+                +nombreCandidato String (get/set)
+                +apellidosCandidato String (get/set)
+                +edad int (get/set)
+            CandidatosDetallesDTO
+                //Ponemos todos en get/set, sino tendremos que hacer constructores
+                +IdCandidato(get/set)
+                +nombreCandidato String (get/set)
+                +apellidosCandidato String (get/set)
+                +dirección String (get/set)
+                +planeta String (get/set)
+                +frecuencia String (get/set)
+                +fechaNac Date (get/set)
+                +precio int (get/set)
+        Interfaces/
+            IMisionesAsignadasUseCase
+                export interface IMisionesAsignadasUseCase
+                //Este método devolverá las misiones más sencillas(nivel 1 y 2), teniendo en cuenta el planeta del candidato
+                +getMisionesSencillas(planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 3, teniendo en cuenta la edad de los candidatos y su planeta
+                +getMisionesNivelTres(IdCandidato int, planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 4, teniendo en cuenta la edad de los candidatos y su planeta
+                +getMisionesNivelCuatro(IdCandidato int, planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 5, teniendo en cuenta la edad de los candidatos
+                +getMisionesNivelCinco(IdCandidato int): List<Misiones>
+        UseCases/
+            MisionesAsignadasUseCase
+                export class MisionesAsignadasUseCase implements IMisionesAsignadasUseCase
+                //Se le inyecta las interfaces que vienen de domain IRepositoryMisiones, IRepositoryCandidatos
+                +getMisionesSencillas(planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 3, teniendo en cuenta la edad de los candidatos y su planeta
+                +getMisionesNivelTres(IdCandidato int, planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 4, teniendo en cuenta la edad de los candidatos y su planeta
+                +getMisionesNivelCuatro(IdCandidato int, planeta String): List<Misiones>
+                //Este método devolverá las misiones de nivel 5, teniendo en cuenta la edad de los candidatos
+                +getMisionesNivelCinco(IdCandidato int): List<Misiones>
+    UI/
+        Controller/
+            //A este controller se le pasa un listado de misiones y un DTO de candidato con mision y devolverá la primera vista
+            MisionesController IActionResult (List<Misiones>, MisionConCandidatoDTO) return view (modelo MisionesModel)
+            //A este controller se le pasa un DTO de candidato con mision y devolverá la segunda vista
+            DetallesController IActionResult (CandidatosDetallesDTO) return view (modelo DetallesModel)
+        Views/
+            //Primera vista que mostrará listado de misiones, se podrán seleccionar, y podremos también ver los candidatos que puedan realizar misión elegida y seleccionar alguno
+            MisionesView
+            //Segunda vista que mostrará todos los detalles del candidato anteriormente elegido en la primera vista
+            DetallesView
+        Models/
+            //Modelo para mandar a la primera vista de como deberá ser
+            MisionesModel
+            //Modelo para mandar a la segunda vista de como deberá ser
+            DetallesModel
+        Program.cs
+    Container/
+        DI.cs

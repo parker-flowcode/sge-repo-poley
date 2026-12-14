@@ -1,0 +1,27 @@
+@model UI.Models.DetallesModel
+
+@{
+    ViewData["Title"] = "La Armera - Detalles del Candidato";
+}
+
+<h2>Detalles del Candidato</h2>
+
+<div class="card p-3 mt-3">
+    <p><strong>ID:</strong> @Model.Candidato.IdCandidato</p>
+    <p><strong>Nombre:</strong> @Model.Candidato.nombreCandidato</p>
+    <p><strong>Apellidos:</strong> @Model.Candidato.apellidosCandidato</p>
+    <p><strong>Dirección:</strong> @Model.Candidato.direccion</p>
+    <p><strong>Planeta:</strong> @Model.Candidato.planeta</p>
+    <p><strong>Frecuencia:</strong> @Model.Candidato.frecuencia</p>
+    <p><strong>Fecha de nacimiento:</strong> @Model.Candidato.fechaNac.ToString("dd/MM/yyyy")</p>
+    <p><strong>Precio:</strong> @Model.Candidato.precio créditos</p>
+</div>
+
+<div class="mt-3">
+    <a asp-controller="Misiones"
+       asp-action="MisionesView"
+       asp-route-idMision="@Model.IdMisionSeleccionada"
+       class="btn btn-secondary">
+        Volver a misiones
+    </a>
+</div>

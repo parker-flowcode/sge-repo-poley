@@ -1,0 +1,70 @@
+@model UI.Models.MisionesModel
+
+@{
+    ViewData["Title"] = "La Armera - Misiones";
+}
+
+<h2>La Armera - Asignación de Misiones</h2>
+
+<!-- FORMULARIO: Seleccionar misión para ver los candidatos aptos -->
+<form asp-controller="Misiones" asp-action="MisionesView" method="post" class="mt-3 mb-4">
+    <div class="mb-3">
+        <label for="idMision" class="form-label">Selecciona una misión:</label>
+        <select id="idMision" name="idMision" class="form-select">
+            @foreach (var mision in Model.Misiones)
+            {
+                <option value="@mision.IdMision"
+                        selected="@(mision.IdMision == Model.IdMisionSeleccionada)">
+                    @mision.nombreMision (Dificultad: @mision.dificultad)
+                </option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Ver candidatos</button>
+</form>
+
+@if (Model.MisionSeleccionada != null)
+{
+    <hr />
+    <h4>Candidatos aptos para: @Model.MisionSeleccionada.nombreMision (Nivel @Model.MisionSeleccionada.dificultad)</h4>
+
+    @if (Model.Candidatos.Any())
+    {
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Edad</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var candidato in Model.Candidatos)
+                {
+                    <tr>
+                        <td>@candidato.nombreCandidato</td>
+                        <td>@candidato.apellidosCandidato</td>
+                        <td>@candidato.edad años</td>
+                        <td>
+                            <a asp-controller="Detalles"
+                               asp-action="DetallesView"
+                               asp-route-idCandidato="@candidato.IdCandidato"
+                               asp-route-idMision="@Model.IdMisionSeleccionada"
+                               class="btn btn-sm btn-success">
+                                Ver detalles
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-3">
+            No hay candidatos disponibles que cumplan los requisitos para esta misión.
+        </div>
+    }
+}
