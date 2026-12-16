@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>True|2026-12-16T12:54:00.7856078Z||;True|2026-12-16T12:56:02.7105444+01:00||;True|2026-12-16T10:06:53.5377633+01:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

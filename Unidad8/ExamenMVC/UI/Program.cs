@@ -19,6 +19,9 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Los controladores API usan rutas por atributos ([Route], [HttpGet], etc.).
+app.MapControllers();
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Misiones}/{action=MisionesView}/{id?}")
